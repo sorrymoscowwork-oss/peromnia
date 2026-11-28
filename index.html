@@ -1,92 +1,36 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111111">
-  <title>PEROMNIA</title>
-  <style>
-    :root { color-scheme: dark; background: #111; }
-    * { box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
-    body { min-height: 100svh; background: #111; }
-    .hero {
-      position: relative; width: 100%; height: 100svh; min-height: 100%;
-      overflow: hidden; isolation: isolate; background: #111;
-    }
-    .portrait {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center 43%;
-      user-select: none; pointer-events: none;
-    }
-    .wordmark {
-      position: absolute; z-index: 2; left: 50%; top: 30%;
-      transform: translate(-50%, -50%);
-      margin: 0; padding: 0; white-space: nowrap;
-      color: #050505; font-family: Arial, Helvetica, sans-serif;
-      font-size: clamp(28px, 9.1vw, 132px);
-      font-weight: 800; line-height: .95; letter-spacing: -.075em;
-      text-align: center; text-transform: none;
-      -webkit-text-stroke: .35px currentColor;
-      user-select: none;
-    }
-    .wordmark-white {
-      position: absolute; inset: 0; color: #fff;
-      -webkit-text-stroke: .35px #fff;
-      -webkit-mask-image: url("assets/silhouette-mask.png");
-      mask-image: url("assets/silhouette-mask.png");
-      -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-      -webkit-mask-size: cover; mask-size: cover;
-      -webkit-mask-position: center 43%; mask-position: center 43%;
-    }
-    .wordmark[dir="rtl"] { letter-spacing: 0; }
-    @media (max-width: 600px) {
-      .portrait { object-position: center 42%; }
-      .wordmark { top: 35.5%; font-size: clamp(25px, 9.5vw, 58px); letter-spacing: -.07em; }
-      .wordmark[dir="rtl"] { letter-spacing: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      /* The requested one-second language changes remain intentional. */
-    }
-  </style>
-</head>
-<body>
-  <main class="hero" aria-label="PEROMNIA">
-    <img class="portrait" src="assets/portrait.png" alt="">
-    <h1 class="wordmark" id="wordmark" aria-live="off">
-      <span class="wordmark-black" id="blackText">PEROMNIA</span>
-      <span class="wordmark-white" id="whiteText" aria-hidden="true">PEROMNIA</span>
-    </h1>
-  </main>
-  <script>
-    (() => {
-      const phrases = [
-        { text: "PEROMNIA", lang: "la", dir: "ltr" },
-        { text: "СКВОЗЬ ВСЁ", lang: "ru", dir: "ltr" },
-        { text: "すべてを通して", lang: "ja", dir: "ltr" },
-        { text: "عبر كل شيء", lang: "ar", dir: "rtl" },
-        { text: "બધું પાર કરીને", lang: "gu", dir: "ltr" },
-        { text: "À travers tout", lang: "fr", dir: "ltr" },
-        { text: "Attraverso tutto", lang: "it", dir: "ltr" },
-        { text: "Durch alles hindurch", lang: "de", dir: "ltr" },
-        { text: "A través de todo", lang: "es", dir: "ltr" },
-        { text: "सब कुछ से होकर", lang: "hi", dir: "ltr" }
-      ];
-      const heading = document.getElementById("wordmark");
-      const black = document.getElementById("blackText");
-      const white = document.getElementById("whiteText");
-      let index = 0;
-      function showPhrase() {
-        const phrase = phrases[index];
-        heading.lang = phrase.lang;
-        heading.dir = phrase.dir;
-        black.textContent = phrase.text;
-        white.textContent = phrase.text;
-        index = (index + 1) % phrases.length;
-      }
-      showPhrase();
-      window.setInterval(showPhrase, 1000);
-    })();
-  </script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111"><title>PEROMNIA</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#111}
+.hero{position:relative;width:100%;height:100svh;overflow:hidden;isolation:isolate;background:#111}
+.portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
+.wordmark,.white-text{position:absolute;left:50%;top:calc((100svh - min(100vw,100svh))/2 + min(100vw,100svh)*.352);transform:translate(-50%,-50%);margin:0;padding:0;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:clamp(42px,14vw,180px);font-weight:800;line-height:1;letter-spacing:-.065em;text-align:center;user-select:none}
+.wordmark{z-index:2;color:#050505}
+.white-layer{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask-image:url("assets/silhouette-mask.png");mask-image:url("assets/silhouette-mask.png");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center}
+.white-text{color:#fff}
+.wordmark[dir=rtl],.white-layer[dir=rtl] .white-text{letter-spacing:0}
+@media(max-width:600px){.wordmark,.white-text{font-size:clamp(38px,13.5vw,76px);letter-spacing:-.06em}}
+</style></head>
+<body><main class="hero" aria-label="PEROMNIA">
+<img class="portrait" src="assets/portrait.png" alt="">
+<h1 class="wordmark" id="wordmark" aria-live="off">PEROMNIA</h1>
+<div class="white-layer" id="whiteLayer" aria-hidden="true"><span class="white-text" id="whiteText">PEROMNIA</span></div>
+</main>
+<script>
+(()=>{const phrases=[
+{text:"PEROMNIA",lang:"la",dir:"ltr"},
+{text:"СКВОЗЬ ВСЁ",lang:"ru",dir:"ltr"},
+{text:"すべてを通して",lang:"ja",dir:"ltr"},
+{text:"عبر كل شيء",lang:"ar",dir:"rtl"},
+{text:"બધું પાર કરીને",lang:"gu",dir:"ltr"},
+{text:"À travers tout",lang:"fr",dir:"ltr"},
+{text:"Attraverso tutto",lang:"it",dir:"ltr"},
+{text:"Durch alles hindurch",lang:"de",dir:"ltr"},
+{text:"A través de todo",lang:"es",dir:"ltr"},
+{text:"सब कुछ से होकर",lang:"hi",dir:"ltr"}];
+const black=document.getElementById("wordmark"),white=document.getElementById("whiteText"),layer=document.getElementById("whiteLayer");let i=0;
+function show(){const p=phrases[i];black.textContent=p.text;white.textContent=p.text;black.lang=p.lang;white.lang=p.lang;black.dir=p.dir;layer.dir=p.dir;i=(i+1)%phrases.length}
+show();setInterval(show,1000)})();
+</script></body></html>
