@@ -31,6 +31,6 @@
 {text:"A través de todo",lang:"es",dir:"ltr"},
 {text:"सब कुछ से होकर",lang:"hi",dir:"ltr"}];
 const black=document.getElementById("wordmark"),white=document.getElementById("whiteText"),layer=document.getElementById("whiteLayer");let i=0;
-function show(){const p=phrases[i];black.textContent=p.text;white.textContent=p.text;black.lang=p.lang;white.lang=p.lang;black.dir=p.dir;layer.dir=p.dir;i=(i+1)%phrases.length}
+function show(){const p=phrases[i];if(window.matchMedia("(min-width: 601px)").matches){black.replaceChildren();white.replaceChildren();void black.offsetWidth;void white.offsetWidth;black.append(document.createTextNode(p.text));white.append(document.createTextNode(p.text));}else{black.textContent=p.text;white.textContent=p.text;}black.lang=p.lang;white.lang=p.lang;black.dir=p.dir;layer.dir=p.dir;i=(i+1)%phrases.length}
 show();setInterval(show,1000)})();
 </script></body></html>
