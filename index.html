@@ -2,16 +2,12 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff"><title>PEROMNIA</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@800&family=Noto+Sans+Arabic:wght@800&family=Noto+Sans+Devanagari:wght@800&family=Noto+Sans+Gujarati:wght@800&family=Noto+Sans+JP:wght@800&display=block" rel="stylesheet">
 <style>
 *{box-sizing:border-box}html,body{width:100%;min-height:100%;margin:0;overflow-x:hidden;overflow-y:auto;background:#fff}body{min-height:calc(100svh + 2px);overscroll-behavior-y:auto}
 .hero{position:relative;width:100%;height:100svh;min-height:100svh;overflow:hidden;isolation:isolate;background:#fff}
 .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none;user-select:none}
-.wordmark,.white-text{position:absolute;left:50%;top:calc((100svh - min(100vw,100svh))/2 + min(100vw,100svh)*.352);transform:translate(-50%,-50%);margin:0;padding:0;white-space:nowrap;font-family:Arial,Helvetica,sans-serif;font-size:clamp(42px,14vw,180px);font-weight:800;line-height:1;letter-spacing:-.065em;text-align:center;user-select:none}
+.wordmark,.white-text{position:absolute;left:50%;top:calc((100svh - min(100vw,100svh))/2 + min(100vw,100svh)*.352);transform:translate(-50%,-50%);margin:0;padding:0;white-space:nowrap;font-family:Helvetica,Arial,sans-serif;font-size:clamp(42px,14vw,180px);font-weight:800;line-height:1;letter-spacing:-.065em;text-align:center;user-select:none}
 .wordmark{z-index:2;color:#050505}
-.wordmark,.white-text{font-family:"Noto Sans","Noto Sans JP","Noto Sans Arabic","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;font-synthesis:none}
 .white-layer{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask-image:url("assets/silhouette-mask-alpha.png");mask-image:url("assets/silhouette-mask-alpha.png");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:min(100vw,100svh) min(100vw,100svh);mask-size:min(100vw,100svh) min(100vw,100svh);-webkit-mask-position:center calc((100svh - min(100vw,100svh))/2);mask-position:center calc((100svh - min(100vw,100svh))/2);-webkit-mask-mode:alpha;mask-mode:alpha}
 .white-text{color:#fff}
 .wordmark[dir=rtl],.white-layer[dir=rtl] .white-text{letter-spacing:0}
@@ -35,6 +31,6 @@
 {text:"A través de todo",lang:"es",dir:"ltr"},
 {text:"सब कुछ से होकर",lang:"hi",dir:"ltr"}];
 const black=document.getElementById("wordmark"),white=document.getElementById("whiteText"),layer=document.getElementById("whiteLayer");let i=0;
-function show(){const p=phrases[i];if(window.matchMedia("(min-width: 601px)").matches){black.replaceChildren();white.replaceChildren();void black.offsetWidth;void white.offsetWidth;black.append(document.createTextNode(p.text));white.append(document.createTextNode(p.text));}else{black.textContent=p.text;white.textContent=p.text;}black.lang=p.lang;white.lang=p.lang;black.dir=p.dir;layer.dir=p.dir;i=(i+1)%phrases.length}
-document.fonts.ready.then(()=>{show();setInterval(show,1000)});})();
+function show(){const p=phrases[i];black.textContent=p.text;white.textContent=p.text;black.lang=p.lang;white.lang=p.lang;black.dir=p.dir;layer.dir=p.dir;i=(i+1)%phrases.length}
+show();setInterval(show,1000);})();
 </script></body></html>
