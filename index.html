@@ -11,7 +11,7 @@
 .white-layer{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask-image:url("assets/silhouette-mask-alpha.png");mask-image:url("assets/silhouette-mask-alpha.png");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:min(100vw,100svh) min(100vw,100svh);mask-size:min(100vw,100svh) min(100vw,100svh);-webkit-mask-position:center calc((100svh - min(100vw,100svh))/2);mask-position:center calc((100svh - min(100vw,100svh))/2);-webkit-mask-mode:alpha;mask-mode:alpha}
 .white-text{color:#fff}
 .wordmark[dir=rtl],.white-layer[dir=rtl] .white-text{letter-spacing:0}
-@media(max-width:600px){.white-layer{-webkit-mask-image:url("assets/silhouette-mask-alpha.png");mask-image:url("assets/silhouette-mask-alpha.png");-webkit-mask-mode:alpha;mask-mode:alpha}.wordmark,.white-text{font-size:clamp(38px,13.5vw,76px);letter-spacing:-.06em}}
+@media(max-width:600px){.white-layer{-webkit-mask-image:url("assets/silhouette-mask-alpha.png");mask-image:url("assets/silhouette-mask-alpha.png");-webkit-mask-mode:alpha;mask-mode:alpha}.wordmark,.white-text{font-size:clamp(38px,13.5vw,76px);letter-spacing:-.06em}.wordmark[lang="de"],.white-text[lang="de"]{white-space:pre-line}}
 .credits{position:absolute;z-index:4;left:18%;top:48%;display:flex;flex-direction:column;gap:2px;color:#050505;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.35;white-space:nowrap}
 .credits a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 @media(max-width:600px){.credits{left:16px;top:calc(12% + 16px);font-size:12px;gap:3px}}
@@ -32,7 +32,7 @@
 {text:"બધું પાર કરીને",lang:"gu",dir:"ltr"},
 {text:"À travers tout",lang:"fr",dir:"ltr"},
 {text:"Attraverso tutto",lang:"it",dir:"ltr"},
-{text:"Durch alles hindurch",lang:"de",dir:"ltr"},
+{text:"Durch alles\nhindurch",lang:"de",dir:"ltr"},
 {text:"A través de todo",lang:"es",dir:"ltr"},
 {text:"सब कुछ से होकर",lang:"hi",dir:"ltr"}];
 const black=document.getElementById("wordmark"),white=document.getElementById("whiteText"),layer=document.getElementById("whiteLayer");let i=0;
