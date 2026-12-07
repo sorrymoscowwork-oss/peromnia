@@ -11,7 +11,7 @@
 .white-layer{position:absolute;inset:0;z-index:3;pointer-events:none;-webkit-mask-image:url("assets/silhouette-mask-alpha.png");mask-image:url("assets/silhouette-mask-alpha.png");-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:min(100vw,100svh) min(100vw,100svh);mask-size:min(100vw,100svh) min(100vw,100svh);-webkit-mask-position:center calc((100svh - min(100vw,100svh))/2);mask-position:center calc((100svh - min(100vw,100svh))/2);-webkit-mask-mode:alpha;mask-mode:alpha}
 .white-text{color:#fff}
 .wordmark[dir=rtl],.white-layer[dir=rtl] .white-text{letter-spacing:0}
-@media(max-width:600px){.white-layer{-webkit-mask-image:url("assets/silhouette-mask-alpha.png");mask-image:url("assets/silhouette-mask-alpha.png");-webkit-mask-mode:alpha;mask-mode:alpha}.wordmark,.white-text{font-size:clamp(38px,13.5vw,76px);letter-spacing:-.06em}.wordmark[lang="de"],.white-text[lang="de"]{white-space:pre-line;line-height:.78}}
+@media(max-width:600px){.white-layer{-webkit-mask-image:url("assets/silhouette-mask-mobile.png");mask-image:url("assets/silhouette-mask-mobile.png");-webkit-mask-size:min(100vw,59.94svh) min(166.8325vw,100svh);mask-size:min(100vw,59.94svh) min(166.8325vw,100svh);-webkit-mask-position:center center;mask-position:center center;-webkit-mask-mode:alpha;mask-mode:alpha}.wordmark,.white-text{font-size:clamp(38px,13.5vw,76px);letter-spacing:-.06em}.wordmark[lang="de"],.white-text[lang="de"]{white-space:pre-line;line-height:.78}}
 .credits{position:absolute;z-index:4;left:18%;top:48%;display:flex;flex-direction:column;gap:2px;color:#050505;font-family:Helvetica,Arial,sans-serif;font-size:12px;font-weight:400;line-height:1.35;white-space:nowrap}
 .credits a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 @media(max-width:600px){.credits{left:16px;top:calc(12% + 16px);font-size:12px;gap:3px}}
@@ -20,7 +20,7 @@
 @media(max-width:600px){.services{left:60%;top:calc(74% + 3mm);font-size:12px;gap:1px;white-space:normal}}
 </style></head>
 <body><main class="hero" aria-label="PEROMNIA">
-<img class="portrait" src="assets/portrait.png" alt="">
+<picture><source media="(max-width:600px)" srcset="assets/portrait-mobile.png"><img class="portrait" src="assets/portrait.png" alt=""></picture>
 <h1 class="wordmark" id="wordmark" aria-live="off">PEROMNIA</h1>
 <div class="white-layer" id="whiteLayer" aria-hidden="true"><span class="white-text" id="whiteText">PEROMNIA</span></div>
 <div class="credits" aria-label="Author information"><div>CEO <a href="https://prycot.com" target="_blank" rel="noopener noreferrer">Prycot</a></div><div>author Idolemorte in <a href="https://t.me/idolemorte" target="_blank" rel="noopener noreferrer">TG</a> and <a href="https://pin.it/62pEO61GK" target="_blank" rel="noopener noreferrer">Pin</a></div><div>podcast creator <a href="https://prycot.com/blog" target="_blank" rel="noopener noreferrer">Idolemorete</a></div>
